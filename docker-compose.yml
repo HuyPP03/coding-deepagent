@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: coding-deepagent
+    env_file:
+      - .env
+    volumes:
+      - ./skills:/app/skills:ro          # Skills read-only
+      - ./agent_output:/app/agent_output  # Agent output writable
+      - ./.git:/app/.git:ro              # Git history read-only
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    command: ["--interactive"]
+    restart: unless-stopped
+    networks:
+      - agent-network
+
+networks:
+  agent-network:
+    driver: bridge
